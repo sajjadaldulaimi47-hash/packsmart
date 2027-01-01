@@ -87,6 +87,14 @@ function clearFieldError(form, fieldName) {
   }
 }
 
+function clearFieldErrorOnInput(form) {
+  form.addEventListener("input", (event) => {
+    if (event.target.name) {
+      clearFieldError(form, event.target.name);
+    }
+  });
+}
+
 function showFieldErrors(form, errors) {
   for (const [fieldName, message] of Object.entries(errors)) {
     const control = form.elements.namedItem(fieldName);
@@ -214,11 +222,7 @@ function createEditForm(item) {
   actions.append(cancel, save);
 
   form.append(fields, packedLabel, actions);
-  form.addEventListener("input", (event) => {
-    if (event.target.name) {
-      clearFieldError(form, event.target.name);
-    }
-  });
+  clearFieldErrorOnInput(form);
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     const result = validateItemInput({
@@ -417,11 +421,7 @@ function createItemId() {
   return id;
 }
 
-elements.addForm.addEventListener("input", (event) => {
-  if (event.target.name) {
-    clearFieldError(elements.addForm, event.target.name);
-  }
-});
+clearFieldErrorOnInput(elements.addForm);
 
 elements.addForm.addEventListener("submit", (event) => {
   event.preventDefault();
@@ -448,9 +448,7 @@ elements.addForm.addEventListener("submit", (event) => {
   }
 });
 
-elements.limitInput.addEventListener("input", () => {
-  clearFieldError(elements.limitForm, "weightLimit");
-});
+clearFieldErrorOnInput(elements.limitForm);
 
 elements.limitForm.addEventListener("submit", (event) => {
   event.preventDefault();
