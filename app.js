@@ -4,7 +4,10 @@ import {
   getWeightStatus,
 } from "./logic.js";
 import {
+  validateItemName,
   validateItemInput,
+  validateItemWeight,
+  validateQuantity,
   validateWeightLimit,
 } from "./validation.js";
 import {
@@ -45,6 +48,12 @@ for (const [name, element] of Object.entries(elements)) {
 const SUITCASE_INTERIOR_HEIGHT = 266;
 const SUITCASE_BOTTOM = 333;
 const PROGRESS_CIRCUMFERENCE = 2 * Math.PI * 49;
+const itemFieldValidators = new Map([
+  ["name", validateItemName],
+  ["weight", validateItemWeight],
+  ["quantity", validateQuantity],
+]);
+const limitFieldValidators = new Map([["weightLimit", validateWeightLimit]]);
 let nextId = 0;
 let editingId = null;
 let state;
@@ -87,10 +96,20 @@ function clearFieldError(form, fieldName) {
   }
 }
 
-function clearFieldErrorOnInput(form) {
+function clearFieldErrorOnInput(form, fieldValidators) {
   form.addEventListener("input", (event) => {
-    if (event.target.name) {
-      clearFieldError(form, event.target.name);
+    const fieldName = event.target.name;
+    const validateField = fieldValidators.get(fieldName);
+    const control = form.elements.namedItem(fieldName);
+    if (!validateField || control?.getAttribute("aria-invalid") !== "true") {
+      return;
+    }
+
+    const result = validateField(event.target.value);
+    if (result.valid) {
+      clearFieldError(form, fieldName);
+    } else {
+      showFieldErrors(form, { [fieldName]: result.error });
     }
   });
 }
@@ -222,7 +241,7 @@ function createEditForm(item) {
   actions.append(cancel, save);
 
   form.append(fields, packedLabel, actions);
-  clearFieldErrorOnInput(form);
+  clearFieldErrorOnInput(form, itemFieldValidators);
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     const result = validateItemInput({
@@ -421,7 +440,7 @@ function createItemId() {
   return id;
 }
 
-clearFieldErrorOnInput(elements.addForm);
+clearFieldErrorOnInput(elements.addForm, itemFieldValidators);
 
 elements.addForm.addEventListener("submit", (event) => {
   event.preventDefault();
@@ -448,7 +467,7 @@ elements.addForm.addEventListener("submit", (event) => {
   }
 });
 
-clearFieldErrorOnInput(elements.limitForm);
+clearFieldErrorOnInput(elements.limitForm, limitFieldValidators);
 
 elements.limitForm.addEventListener("submit", (event) => {
   event.preventDefault();
