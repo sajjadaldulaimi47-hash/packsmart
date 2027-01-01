@@ -30,6 +30,20 @@ dashboard.
 Weights are calculated internally in integer units of 0.01 kg. Packing progress
 is based on packed list entries, not item quantities.
 
+### Business rules
+
+- **Total weight:** Add each item's weight multiplied by its quantity, whether
+  packed or unpacked. Display the total rounded to two decimal places. An empty
+  list has a total of 0 kg and a safe status.
+- **Weight status:** Below 80% of the limit is safe; from 80% through 100% is
+  warning; above 100% is overweight. An empty list is safe.
+- **Packing progress:** Calculate the percentage of packed list entries,
+  independent of item quantities, and round to the nearest whole percentage.
+  An empty list has 0% progress.
+
+See the [full project specification](docs/specification.md) for validation
+rules, exact examples, and additional requirements.
+
 ## Run locally
 
 1. Install Visual Studio Code and its **Live Server** extension if it is not
@@ -45,11 +59,13 @@ browser.
 
 ## Tests
 
-Install Node.js, open a terminal in the project folder, and run:
+Use Node.js 20 or newer, open a terminal in the project folder, and run:
 
 ```sh
 npm test
 ```
+
+Tested with Node.js 26.7.0 and npm 11.19.0.
 
 The command uses Node.js's built-in test runner and requires no third-party test
 packages. The current suite has **25 passing tests**, covering application
@@ -67,7 +83,7 @@ accessibility role.
 | `validation.js` | Item and luggage-limit input validation and normalization. |
 | `storage.js` | Sample state and validated `localStorage` load/save behavior. |
 | `tests/` | Node.js tests for app behavior, logic, storage, and validation. |
-| `docs/specification.md` | Product requirements and business rules. |
+| [`docs/specification.md`](docs/specification.md) | Product requirements and business rules. |
 | `docs/decisions/` | Records of key technical decisions. |
 | `.github/skills/quality-check/SKILL.md` | Reusable PackSmart quality-review checklist. |
 | `AGENTS.md` | Project-specific development guidance. |
@@ -134,4 +150,8 @@ application.
 - Windows Narrator manual verification is complete: the weight-status changes
   were announced as “Safe,” “Near your limit,” and “Over limit.”
 - A layout check at 360 px and 1440 px found no horizontal overflow.
-- Verification in a second browser and on a real phone is still pending.
+- Microsoft Edge and a real smartphone were manually tested on the live
+  website. Both checks confirmed item creation, correct weight calculations,
+  and persistence after refreshing. The smartphone check also confirmed
+  accessible controls without horizontal scrolling.
+- These checks cover the listed workflows, not every feature on every device.
