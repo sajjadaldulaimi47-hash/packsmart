@@ -374,11 +374,12 @@ function renderSummary() {
     `The suitcase is ${formatWeight(totalWeightUnits)} of a ${formatWeight(state.weightLimitUnits)} limit.`;
   elements.suitcaseLimitLabel.textContent = `Limit ${formatWeight(state.weightLimitUnits)}`;
 
-  const fillRatio = Math.min(totalWeightUnits / state.weightLimitUnits, 1);
+  const weightRatio = totalWeightUnits / state.weightLimitUnits;
+  const fillRatio = Math.min(weightRatio, 1);
   const fillHeight = Math.round(SUITCASE_INTERIOR_HEIGHT * fillRatio);
   elements.suitcaseFill.setAttribute("height", String(fillHeight));
   elements.suitcaseFill.setAttribute("y", String(SUITCASE_BOTTOM - fillHeight));
-  elements.suitcaseFillCaption.textContent = `${Math.round(fillRatio * 100)}% of your luggage limit`;
+  elements.suitcaseFillCaption.textContent = `${Math.round(weightRatio * 100)}% of your luggage limit`;
 
   const packedCount = state.items.filter((item) => item.packed).length;
   elements.progressRing.style.strokeDasharray = String(PROGRESS_CIRCUMFERENCE);
