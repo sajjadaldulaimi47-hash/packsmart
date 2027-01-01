@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080808">
+    <meta
+      name="description"
+      content="Plan your packing list and keep your luggage within its weight limit."
+    >
+    <title>PackSmart - Pack with confidence</title>
+    <link rel="stylesheet" href="./style.css">
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <svg class="cockpit-backdrop" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="cockpit-space" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0" stop-color="#081321" />
+            <stop offset=".58" stop-color="#0b1c2a" />
+            <stop offset="1" stop-color="#101b25" />
+          </linearGradient>
+          <linearGradient id="cockpit-earth" x1="0" x2=".8" y1="0" y2="1">
+            <stop offset="0" stop-color="#7eeaf5" />
+            <stop offset=".09" stop-color="#226c88" />
+            <stop offset=".32" stop-color="#123d58" />
+            <stop offset="1" stop-color="#081622" />
+          </linearGradient>
+          <linearGradient id="cockpit-metal" x1="0" x2="1" y1="0" y2="1">
+            <stop offset="0" stop-color="#29343e" />
+            <stop offset=".38" stop-color="#111c27" />
+            <stop offset="1" stop-color="#050b12" />
+          </linearGradient>
+          <linearGradient id="cockpit-console" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0" stop-color="#1b2832" />
+            <stop offset=".2" stop-color="#0a1119" />
+            <stop offset="1" stop-color="#03070b" />
+          </linearGradient>
+          <radialGradient id="cockpit-glow" cx=".5" cy=".4" r=".65">
+            <stop offset="0" stop-color="#56e4f2" stop-opacity=".38" />
+            <stop offset="1" stop-color="#47cfe8" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <rect width="1600" height="1000" fill="url(#cockpit-space)" />
+        <g class="cockpit-starfield" fill="#e1fbff">
+          <circle cx="87" cy="85" r="2" /><circle cx="196" cy="142" r="1.3" />
+          <circle cx="342" cy="54" r="1.5" /><circle cx="508" cy="122" r="1" />
+          <circle cx="653" cy="63" r="1.7" /><circle cx="797" cy="148" r="1.1" />
+          <circle cx="956" cy="71" r="1.5" /><circle cx="1110" cy="134" r="1" />
+          <circle cx="1285" cy="62" r="1.8" /><circle cx="1468" cy="139" r="1.2" />
+          <circle cx="1517" cy="81" r="1.6" /><circle cx="54" cy="248" r="1.1" />
+          <circle cx="236" cy="226" r="1.5" /><circle cx="1326" cy="220" r="1.3" />
+          <circle cx="1544" cy="289" r="1.2" /><circle cx="112" cy="339" r="1.5" />
+        </g>
+        <path class="planet-light" d="M-120 444C238 334 464 314 775 353c338 42 566 119 971 5v285H-120Z" fill="url(#cockpit-earth)" />
+        <path class="planet-atmosphere" d="M-110 448C238 338 466 318 777 357c338 42 562 116 963 5" />
+        <ellipse class="planet-haze" cx="1050" cy="424" rx="760" ry="180" fill="url(#cockpit-glow)" />
+        <g class="planet-clouds" fill="none">
+          <path d="M-40 487c188-72 326-87 484-58s254 22 397-26 298-28 464 28 221 52 345 13" />
+          <path d="M92 532c132-39 254-48 373-22s242 16 363-20 247-25 375 16 203 48 294 24" />
+          <path d="M856 394c142-17 248 4 365 43s226 40 310 15" />
+        </g>
+        <g class="cockpit-window">
+          <path d="M0 0h1600v78l-87 17-64 139-22 158 104 178-12 73H81l-17-67 88-168-28-157L70 99 0 80Z" />
+          <path class="window-beam" d="M62 87 287 104 174 640H62L151 455 126 237Z" />
+          <path class="window-beam" d="m604 95 104 2-65 544H496Z" />
+          <path class="window-beam" d="m1292 92 103-19-91 325 124 220h-141l-97-177 29-164Z" />
+          <path class="window-crossbar" d="M0 75 78 90 1518 94 1600 73" />
+        </g>
+        <path class="cockpit-roof" d="M0 0h1600v68l-180 62-226-21-115-50-237 20-142-40-225 46-220-2L0 92Z" />
+        <path class="cockpit-console" d="M0 677 225 625l275 61 203-38 245 59 258-84 394 58v319H0Z" fill="url(#cockpit-console)" />
+        <path class="console-glow-line" d="m0 684 226-55 275 63 202-39 246 62 258-84 393 57" />
+        <g class="console-lines" fill="none">
+          <path d="M80 750h380m-337 18h302m596-8h383m-339 20h284" />
+          <path d="m502 690 46 236m286-237-31 252m267-286 42 274" />
+        </g>
+        <g class="console-lights">
+          <circle cx="142" cy="727" r="4" /><circle cx="159" cy="727" r="4" />
+          <circle cx="176" cy="727" r="4" /><circle cx="1312" cy="728" r="4" />
+          <circle cx="1329" cy="728" r="4" /><circle cx="1346" cy="728" r="4" />
+        </g>
+      </svg>
+      <div class="hud-frame">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="PackSmart home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" focusable="false">
+              <path d="M10 9V7a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v2" />
+              <rect x="5" y="9" width="22" height="19" rx="4" />
+              <path d="M11 13v11m10-11v11M5 16h22" />
+            </svg>
+          </span>
+          <span class="brand-name">Pack<span>Smart</span></span>
+        </a>
+        <div class="topbar-note">
+          <span class="live-dot" aria-hidden="true"></span>
+          Your trip, thoughtfully packed
+        </div>
+      </header>
+
+      <section class="page-heading" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">YOUR TRIP OVERVIEW</p>
+          <h1 id="page-title">Pack with confidence.</h1>
+          <p class="page-description">
+            Keep every essential in check and your luggage right on track.
+          </p>
+        </div>
+        <div class="trip-chip">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z" />
+            <circle cx="12" cy="9" r="2.25" />
+          </svg>
+          <span>READY WHEN YOU ARE</span>
+        </div>
+      </section>
+
+      <div id="storage-message" class="storage-message" role="alert" hidden>
+        Browser storage is unavailable. Sample items are shown, but changes may
+        not persist. Check your browser storage settings and try again.
+      </div>
+
+      <div class="dashboard-layout">
+      <div class="overview-grid">
+        <article class="card suitcase-card">
+          <div class="card-heading">
+            <div>
+              <p class="eyebrow">LUGGAGE OVERVIEW</p>
+              <h2>Your suitcase</h2>
+            </div>
+            <span id="weight-status" class="status-pill" data-status="safe">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span id="weight-status-text">Safe</span>
+            </span>
+          </div>
+
+          <div class="suitcase-stage">
+            <svg
+              class="earth-hologram"
+              viewBox="0 0 700 520"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <defs>
+                <radialGradient id="earth-ocean" cx="34%" cy="28%" r="78%">
+                  <stop offset="0" stop-color="#155b70" />
+                  <stop offset=".43" stop-color="#0b344b" />
+                  <stop offset=".79" stop-color="#082338" />
+                  <stop offset="1" stop-color="#041522" />
+                </radialGradient>
+                <linearGradient id="earth-land" x1="0" x2="1" y1="0" y2="1">
+                  <stop offset="0" stop-color="#8dfff0" stop-opacity=".83" />
+                  <stop offset=".52" stop-color="#33d9cf" stop-opacity=".48" />
+                  <stop offset="1" stop-color="#24a9c2" stop-opacity=".31" />
+                </linearGradient>
+                <radialGradient id="earth-depth" cx="36%" cy="28%" r="78%">
+                  <stop offset=".43" stop-color="#061827" stop-opacity="0" />
+                  <stop offset=".76" stop-color="#03111e" stop-opacity=".13" />
+                  <stop offset="1" stop-color="#020b15" stop-opacity=".86" />
+                </radialGradient>
+                <radialGradient id="earth-halo">
+                  <stop offset=".48" stop-color="#2cebd8" stop-opacity=".15" />
+                  <stop offset=".77" stop-color="#22c8d6" stop-opacity=".07" />
+                  <stop offset="1" stop-color="#1baacb" stop-opacity="0" />
+                </radialGradient>
+                <linearGradient id="flight-line" x1="0" x2="1">
+                  <stop offset="0" stop-color="#42d7ee" stop-opacity="0" />
+                  <stop offset=".46" stop-color="#8efff2" stop-opacity=".94" />
+                  <stop offset="1" stop-color="#43d5ef" stop-opacity=".08" />
+                </linearGradient>
+                <filter id="earth-glow" x="-60%" y="-60%" width="220%" height="220%">
+                  <feGaussianBlur stdDeviation="3.5" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+                <filter id="earth-soft-glow" x="-80%" y="-80%" width="260%" height="260%">
+                  <feGaussianBlur stdDeviation="13" />
+                </filter>
+                <clipPath id="earth-clip">
+                  <circle cx="350" cy="260" r="164" />
+                </clipPath>
+              </defs>
+
+              <g class="earth-stars">
+                <circle class="earth-star star-bright" cx="94" cy="120" r="2.1" />
+                <circle class="earth-star" cx="164" cy="66" r="1.2" />
+                <circle class="earth-star star-dim" cx="256" cy="91" r="1.6" />
+                <circle class="earth-star" cx="438" cy="54" r="1.4" />
+                <circle class="earth-star star-bright" cx="574" cy="104" r="2" />
+                <circle class="earth-star star-dim" cx="627" cy="181" r="1.4" />
+                <circle class="earth-star" cx="590" cy="363" r="1.6" />
+                <circle class="earth-star star-bright" cx="520" cy="435" r="1.8" />
+                <circle class="earth-star" cx="381" cy="458" r="1.2" />
+                <circle class="earth-star star-dim" cx="187" cy="405" r="1.5" />
+                <circle class="earth-star" cx="111" cy="326" r="1.3" />
+                <circle class="earth-star star-bright" cx="72" cy="238" r="1.8" />
+                <circle class="earth-star star-dim" cx="301" cy="32" r="1.2" />
+                <circle class="earth-star" cx="655" cy="286" r="1.1" />
+                <circle class="earth-star" cx="43" cy="167" r="1.1" />
+                <circle class="earth-particle" cx="145" cy="236" r="3" />
+                <circle class="earth-particle particle-small" cx="539" cy="191" r="2.4" />
+                <circle class="earth-particle particle-small" cx="223" cy="454" r="2.2" />
+                <circle class="earth-particle" cx="612" cy="255" r="2.8" />
+              </g>
+
+              <circle class="earth-atmosphere" cx="350" cy="260" r="224" />
+              <g class="earth-orbit orbit-back">
+                <ellipse cx="350" cy="260" rx="271" ry="101" transform="rotate(-19 350 260)" />
+                <circle cx="584" cy="159" r="4.3" />
+              </g>
+              <g class="earth-orbit orbit-back orbit-upright">
+                <ellipse cx="350" cy="260" rx="245" ry="139" transform="rotate(31 350 260)" />
+                <circle cx="143" cy="350" r="3.2" />
+              </g>
+
+              <g class="earth-sphere">
+                <circle class="earth-aura" cx="350" cy="260" r="172" />
+                <circle class="earth-ocean" cx="350" cy="260" r="164" />
+                <g class="earth-map" clip-path="url(#earth-clip)">
+                  <path
+                    class="earth-continent"
+                    d="M205 170 215 151 232 139 249 128 267 132 278 144 296 148 311 164 304 177 290 185 283 198 269 203 260 218 245 215 235 202 220 198 210 187Z"
+                  />
+                  <path
+                    class="earth-continent"
+                    d="M265 224 279 226 292 237 302 251 305 267 298 280 304 295 296 311 291 329 281 351 273 366 267 350 268 336 259 320 262 305 252 290 254 274 246 258 251 244Z"
+                  />
+                  <path
+                    class="earth-continent"
+                    d="M332 164 348 153 364 151 376 157 389 151 402 159 419 158 433 169 450 167 464 178 485 180 500 191 493 202 476 204 463 215 447 211 437 222 420 216 405 222 390 214 375 218 362 208 350 205 342 193 329 183Z"
+                  />
+                  <path
+                    class="earth-continent"
+                    d="M358 213 373 208 389 212 401 222 409 237 404 252 398 267 393 285 382 302 371 293 365 275 354 260 350 243 352 228Z"
+                  />
+                  <path
+                    class="earth-continent"
+                    d="M417 216 430 218 442 229 450 243 459 251 453 261 444 258 436 248 426 244 418 235Z"
+                  />
+                  <path
+                    class="earth-continent"
+                    d="M472 304 487 299 504 306 516 317 510 330 494 334 481 327 471 316Z"
+                  />
+                  <path class="earth-continent-small" d="m508 226 6-5 5 7-4 9-7-3Z" />
+                  <path class="earth-continent-small" d="m516 269 11 2 7 8-5 4-10-4Z" />
+
+                  <g class="earth-grid">
+                    <ellipse cx="350" cy="260" rx="67" ry="164" />
+                    <ellipse cx="350" cy="260" rx="126" ry="164" />
+                    <path d="M188 213Q350 263 512 213" />
+                    <path d="M188 307Q350 257 512 307" />
+                    <path d="M209 166Q350 215 491 166" />
+                    <path d="M209 354Q350 305 491 354" />
+                    <path d="M186 260h328" />
+                  </g>
+
+                  <g class="earth-coast-detail">
+                    <path d="m236 166 13 8 11 1 7 9m-29 12 13 5 7 12m109-48 12 8 12-1 8 8m-31 89 13 12 3 14m31-88 12 10 5 11m26 45 12 7" />
+                  </g>
+                  <circle class="earth-shade" cx="350" cy="260" r="164" />
+                  <ellipse class="earth-specular" cx="293" cy="185" rx="106" ry="60" />
+                </g>
+                <circle class="earth-rim" cx="350" cy="260" r="164" />
+                <circle class="earth-rim-inner" cx="350" cy="260" r="158" />
+              </g>
+
+              <g class="earth-orbit orbit-front">
+                <ellipse cx="350" cy="260" rx="271" ry="101" transform="rotate(-19 350 260)" />
+                <circle cx="116" cy="358" r="3.5" />
+              </g>
+              <g class="earth-orbit orbit-front orbit-upright">
+                <ellipse cx="350" cy="260" rx="245" ry="139" transform="rotate(31 350 260)" />
+                <circle cx="557" cy="169" r="3.5" />
+              </g>
+              <path class="flight-path flight-path-one" d="M105 325Q347 68 594 227" />
+              <path class="flight-path flight-path-two" d="M149 133Q352 388 560 365" />
+              <circle class="flight-beacon" cx="594" cy="227" r="4" />
+              <circle class="flight-beacon beacon-secondary" cx="149" cy="133" r="3" />
+            </svg>
+            <svg
+              class="travel-plane"
+              viewBox="0 0 360 230"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <defs>
+                <linearGradient id="plane-shell" x1="0" y1="0" x2="0.8" y2="1">
+                  <stop offset="0" stop-color="#f8e7b5" />
+                  <stop offset=".18" stop-color="#b58c2e" />
+                  <stop offset=".43" stop-color="#302713" />
+                  <stop offset=".68" stop-color="#10100e" />
+                  <stop offset="1" stop-color="#e4c15a" />
+                </linearGradient>
+                <linearGradient id="plane-wing" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#f8e7b5" />
+                  <stop offset=".24" stop-color="#9a7627" />
+                  <stop offset=".61" stop-color="#211b10" />
+                  <stop offset="1" stop-color="#d4af37" />
+                </linearGradient>
+                <linearGradient id="plane-shadow" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#624e22" />
+                  <stop offset="1" stop-color="#080808" />
+                </linearGradient>
+                <radialGradient id="plane-engine">
+                  <stop offset="0" stop-color="#fff5d5" />
+                  <stop offset=".24" stop-color="#f0d77f" />
+                  <stop offset=".65" stop-color="#d4af37" stop-opacity=".78" />
+                  <stop offset="1" stop-color="#d4af37" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <ellipse class="plane-aura" cx="184" cy="117" rx="158" ry="78" />
+              <g class="plane-model">
+                <path class="plane-wing-under" d="m160 112 77-75q9-9 20-3l55 34-91 74Z" />
+                <path class="plane-wing-top" d="m164 112 75-68q8-7 16-3l43 28-80 68Z" />
+                <path class="plane-wing-panel" d="m178 110 67-62m-45 75 78-47m-64 61 47-8" />
+                <path class="plane-tail" d="m76 111-30-54q-4-8 5-7l70 44 14 26Z" />
+                <path class="plane-tail" d="m69 111-17-39 34 32m-19 9 54 19" />
+                <path class="plane-wing-under plane-wing-near" d="m157 131 68 70q8 8 20 7l66-9-84-91Z" />
+                <path class="plane-wing-top plane-wing-near-top" d="m160 132 67 62q8 7 18 6l51-7-75-77Z" />
+                <path class="plane-wing-panel plane-wing-near-panel" d="m174 137 63 55m-39-55 59 51m-38-57 59 43" />
+                <path class="plane-engine-casing plane-engine-far" d="M213 89q4-9 16-9h22q9 0 12 8l-4 13q-4 8-14 8h-22q-12 0-14-10Z" />
+                <ellipse class="plane-engine-glow plane-engine-far-glow" cx="247" cy="99" rx="18" ry="7" />
+                <path class="plane-engine-casing plane-engine-near" d="M192 147q5-12 18-12h27q11 0 14 9l-3 15q-4 10-16 10h-25q-13 0-17-11Z" />
+                <ellipse class="plane-engine-glow plane-engine-near-glow" cx="231" cy="160" rx="21" ry="8" />
+                <path class="plane-body-shadow" d="M25 121c13-17 35-27 65-32 20-4 43-6 73-6h108c28 0 51 9 70 27l18 17-18 16c-19 16-42 24-70 24H163c-30 0-53-2-73-6-30-5-52-15-65-32Z" />
+                <path class="plane-body" d="M22 116c14-16 37-25 67-30 21-4 46-5 75-5h105c29 0 53 9 72 26l17 15-17 14c-19 16-43 24-72 24H164c-29 0-54-2-75-5-30-5-53-14-67-29Z" />
+                <path class="plane-specular" d="M43 112c16-12 34-18 59-21 22-3 44-4 68-4h104c24 0 43 6 60 18l-44-5-217 2c-12 1-22 4-30 10Z" />
+                <path class="plane-keel" d="M74 145c29 7 57 9 91 9h120c18 0 34-4 49-11" />
+                <path class="plane-cabin-band" d="M118 102h153c15 0 28 4 41 12" />
+                <g class="plane-cabin-windows">
+                  <rect x="128" y="106" width="5" height="4" rx="1" />
+                  <rect x="140" y="105" width="5" height="4" rx="1" />
+                  <rect x="152" y="104" width="5" height="4" rx="1" />
+                  <rect x="164" y="103" width="5" height="4" rx="1" />
+                  <rect x="176" y="102" width="5" height="4" rx="1" />
+                  <rect x="188" y="101" width="5" height="4" rx="1" />
+                  <rect x="200" y="100" width="5" height="4" rx="1" />
+                  <rect x="212" y="99" width="5" height="4" rx="1" />
+                  <rect x="224" y="98" width="5" height="4" rx="1" />
+                  <rect x="236" y="98" width="5" height="4" rx="1" />
+                  <rect x="248" y="98" width="5" height="4" rx="1" />
+                  <rect x="260" y="99" width="5" height="4" rx="1" />
+                  <rect x="272" y="100" width="5" height="4" rx="1" />
+                </g>
+                <path class="plane-canopy" d="m296 96 17 2c10 2 19 8 28 17l-26-2-25-4Z" />
+                <path class="plane-cockpit-glint" d="m298 98 15 2c8 2 14 5 20 11l-24-3-15-3Z" />
+                <path class="plane-door" d="m109 91-2 31m7-31-2 31m-7-27h9m-10 17h9" />
+                <path class="plane-window" d="m127 117 5 1m12 0 5 1m12 0 5 1m12 0 5 1m12 0 5 1m12 0 5 1m12 0 5 1m12 0 5 1m12 0 5 1m12 0 5 1m12 0 5 1" />
+                <path class="plane-marking" d="m81 125 23 1m100 7 48 3m-44 4 32 2" />
+                <path class="plane-light" d="m32 117 8 1m299-1 10 1m-147 47 12 3" />
+                <circle class="plane-portlight" cx="67" cy="119" r="2" />
+                <circle class="plane-portlight" cx="284" cy="126" r="2" />
+              </g>
+            </svg>
+            <svg
+              class="travel-assistant"
+              viewBox="0 0 190 300"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <defs>
+                <linearGradient id="robot-armor" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#eaffff" />
+                  <stop offset=".17" stop-color="#91c5d0" />
+                  <stop offset=".38" stop-color="#385669" />
+                  <stop offset=".65" stop-color="#132b3b" />
+                  <stop offset=".84" stop-color="#527e8d" />
+                  <stop offset="1" stop-color="#d5fbff" />
+                </linearGradient>
+                <linearGradient id="robot-shadow" x1="0" y1="0" x2="0.9" y2="1">
+                  <stop offset="0" stop-color="#41687b" />
+                  <stop offset=".48" stop-color="#142b3a" />
+                  <stop offset="1" stop-color="#07131f" />
+                </linearGradient>
+                <linearGradient id="robot-face" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#12384c" />
+                  <stop offset=".55" stop-color="#071b2b" />
+                  <stop offset="1" stop-color="#1b5264" />
+                </linearGradient>
+                <radialGradient id="robot-eye">
+                  <stop offset="0" stop-color="#ffffff" />
+                  <stop offset=".3" stop-color="#c5ffff" />
+                  <stop offset=".62" stop-color="#41f2ff" />
+                  <stop offset="1" stop-color="#21c9f5" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <ellipse class="robot-ground-glow" cx="98" cy="284" rx="66" ry="11" />
+              <path class="robot-backlight" d="M94 16c-26 0-44 20-44 47v76c-18 14-27 36-25 59l7 74h133l7-74c2-23-8-45-26-59V63c0-27-19-47-52-47Z" />
+              <g class="robot-model">
+                <path class="robot-leg" d="m63 195-7 47-5 25 9 10h34l5-8-7-20 10-45Zm52 1-1 48-7 24 8 9h34l7-8-8-22 3-48-15-9Z" />
+                <path class="robot-leg-plate" d="m62 223 32 2-3 32-29 1Zm55 1 29-1 2 32-30-1Z" />
+                <path class="robot-joint" d="M58 262h37l5 8-7 9H58l-8-6Zm51 0h36l9 8-7 9h-37l-7-7Z" />
+                <path class="robot-boot" d="m55 273 35 1 7 8-3 8H42l2-9Zm58 0h36l10 8v9h-54l-2-8Z" />
+                <path class="robot-arm" d="m48 104-17 11-12 48 9 21 17-6 13-38 12-13Zm91 0 18 10 14 47-9 22-18-6-14-38-12-12Z" />
+                <path class="robot-arm-plate" d="m25 151 25 7-7 27-18 5-9-20Zm128 7 25-7 9 19-9 20-18-5Z" />
+                <path class="robot-hand" d="m20 177-12 9 2 19 8 5 7-11 5 9 7-3 1-17-10-10Zm151 0 12 9-2 19-8 5-7-11-5 9-7-3-1-17 10-10Z" />
+                <path class="robot-shoulder" d="m53 91-20 15 10 30 24 5 12-16 39 1 12 16 24-6 10-30-21-15-22-7H76Z" />
+                <path class="robot-torso" d="m63 116-13 23 10 53 13 14h51l14-14 9-53-14-23-18 10H81Z" />
+                <path class="robot-chest-plate" d="m76 119 20 10 20-10 14 12-8 39-26 12-26-12-8-39Z" />
+                <path class="robot-chest-inlay" d="m83 134 13 7 13-7-4 23-9 7-9-7Z" />
+                <circle class="robot-core-halo" cx="96" cy="150" r="20" />
+                <circle class="robot-core" cx="96" cy="150" r="8" />
+                <path class="robot-waist" d="m64 190 15 7h34l15-7 7 17-15 12H72l-15-12Z" />
+                <path class="robot-neck" d="M82 84h28v23H82Z" />
+                <path class="robot-head-shell" d="m67 47 14-16h32l15 16 3 30-12 17-18 9-20-8-14-18Z" />
+                <path class="robot-face" d="m75 54 9-10h27l10 11-2 22-10 12H86L76 77Z" />
+                <path class="robot-brow" d="m78 55 15-3-3 8-12 2Zm22-3 16 3v7l-13-2Z" />
+                <ellipse class="robot-eye-glow" cx="87" cy="67" rx="12" ry="10" />
+                <ellipse class="robot-eye-glow" cx="108" cy="67" rx="12" ry="10" />
+                <path class="robot-eye" d="m81 66 12-2-2 6-9 2Zm22-2 12 2-1 6-9-2Z" />
+                <path class="robot-mouth" d="M88 81h17m-13 5h9" />
+                <path class="robot-temple" d="m68 58-8 4 2 17 10 3m58-24 8 4-2 17-10 3" />
+                <path class="robot-detail" d="m54 108 16 10m53-10 16 10m-75 87 11 8m44-8-11 8m-42-78 7 4m68-4-7 4m-63 81h5m29 0h7" />
+                <path class="robot-lightbar" d="M88 104h17m-10 101h9m-45-86-8 17m91-17 8 17" />
+                <g class="robot-reflections">
+                  <path class="robot-visor-rim" d="m73 53 10-12h29l12 12-2 25-12 14H84L73 78Z" />
+                  <path class="robot-visor-glint" d="m82 52 8-7h20l8 8m-33 2 4-4m28 0 4 5" />
+                  <path class="robot-chest-rim" d="m74 122 22 10 22-10 10 10-7 34-25 12-25-12-7-34Z" />
+                  <path class="robot-chest-etching" d="m78 125 18 8 18-8m-34 9 5 25m29-25-5 25m-19-20v17m12-17v17" />
+                  <path class="robot-armor-glint" d="m55 105 13 10m57-10-13 10m-47 20 10 6m40-6-10 6m-50 39 7 5m55-5-7 5m-48 38 11 7m38-7-11 7m-40 18 20 1m25-1 20-1" />
+                  <path class="robot-armor-seams" d="m55 118-10 29m90-29 10 29m-77 56-2 15m55-15 2 15m-61 24 10-2m45 0 10 2m-79-93 8 2m60-2-8 2" />
+                  <path class="robot-hand-etching" d="m17 186 7 5m-4 8 8 1m143-8 7-5m-4 13-8-1" />
+                  <circle class="robot-optic-rim" cx="87" cy="67" r="9" />
+                  <circle class="robot-optic-rim" cx="108" cy="67" r="9" />
+                </g>
+              </g>
+            </svg>
+            <svg
+              id="suitcase-visual"
+              class="suitcase-visual"
+              viewBox="0 0 280 380"
+              role="img"
+              aria-labelledby="suitcase-title suitcase-description"
+              data-status="safe"
+            >
+              <title id="suitcase-title">Suitcase weight visualization</title>
+              <desc id="suitcase-description">The suitcase is 2.70 kilograms of a 20.00 kilogram limit.</desc>
+              <defs>
+                <clipPath id="suitcase-interior">
+                  <rect x="42" y="67" width="196" height="266" rx="22" />
+                </clipPath>
+                <linearGradient id="glass-shine" x1="0" x2="1" y1="0" y2="1">
+                  <stop offset="0" stop-color="#ffffff" stop-opacity=".12" />
+                  <stop offset=".48" stop-color="#ffffff" stop-opacity="0" />
+                  <stop offset="1" stop-color="#ffffff" stop-opacity=".06" />
+                </linearGradient>
+              </defs>
+              <g class="suitcase-shadow">
+                <ellipse cx="140" cy="350" rx="103" ry="15" />
+              </g>
+              <path class="suitcase-handle" d="M104 67V49a15 15 0 0 1 15-15h42a15 15 0 0 1 15 15v18" />
+              <g clip-path="url(#suitcase-interior)">
+                <rect class="suitcase-interior" x="42" y="67" width="196" height="266" rx="22" />
+                <rect id="suitcase-fill" class="suitcase-fill" x="42" y="333" width="196" height="0" />
+                <rect class="suitcase-glass" x="42" y="67" width="196" height="266" fill="url(#glass-shine)" />
+              </g>
+              <rect class="suitcase-outline" x="42" y="67" width="196" height="266" rx="22" />
+              <path class="suitcase-seam" d="M64 83v234m152-234v234" />
+              <path class="suitcase-zipper" d="M54 91v35m0 12v18m172-65v35m0 12v18" />
+              <rect class="suitcase-lock" x="129" y="79" width="22" height="13" rx="4" />
+              <circle class="suitcase-wheel" cx="77" cy="343" r="8" />
+              <circle class="suitcase-wheel" cx="203" cy="343" r="8" />
+            </svg>
+            <div class="suitcase-caption">
+              <span class="caption-line" aria-hidden="true"></span>
+              <span id="suitcase-fill-caption">13% of your luggage limit</span>
+            </div>
+          </div>
+
+          <div class="suitcase-footer">
+            <span><span class="legend-swatch" aria-hidden="true"></span> Current weight</span>
+            <span id="suitcase-limit-label">Limit 20.00 kg</span>
+          </div>
+        </article>
+
+        <div class="summary-column">
+          <article class="card metric-card weight-metric">
+            <div class="metric-heading">
+              <span class="metric-icon weight-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M12 3 4.5 7v10L12 21l7.5-4V7L12 3Z" />
+                  <path d="m4.8 7.2 7.2 4 7.2-4M12 11.2V21" />
+                </svg>
+              </span>
+              <span class="metric-label">TOTAL WEIGHT</span>
+            </div>
+            <p id="total-weight" class="metric-value" aria-live="polite">2.70 <span>kg</span></p>
+            <p class="metric-support">Everything counts, packed or not.</p>
+          </article>
+
+          <article class="card metric-card progress-metric">
+            <div class="metric-heading">
+              <span class="metric-icon progress-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="m5 12 4.2 4.2L19 6.5" />
+                  <path d="M20 12a8 8 0 1 1-4-6.93" />
+                </svg>
+              </span>
+              <span class="metric-label">PACKING PROGRESS</span>
+            </div>
+            <div class="progress-content">
+              <svg
+                class="progress-ring"
+                viewBox="0 0 120 120"
+                role="img"
+                aria-label="Packing progress: 50 percent"
+              >
+                <circle class="progress-track" cx="60" cy="60" r="49" />
+                <circle id="progress-ring-value" class="progress-value" cx="60" cy="60" r="49" />
+                <text id="progress-ring-text" x="60" y="65" text-anchor="middle">50%</text>
+              </svg>
+              <div>
+                <p id="packing-progress" class="progress-number" aria-live="polite">50% packed</p>
+                <p id="packing-progress-detail" class="metric-support">2 of 4 items ready</p>
+              </div>
+            </div>
+          </article>
+
+          <form id="limit-form" class="card limit-card" novalidate>
+            <div class="limit-heading">
+              <div>
+                <p class="eyebrow">YOUR ALLOWANCE</p>
+                <h2>Luggage limit</h2>
+              </div>
+              <span class="limit-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M4 19h16M6 16l2.2-8h7.6l2.2 8H6Z" />
+                  <path d="M10 8a2 2 0 0 1 4 0M12 11v2" />
+                </svg>
+              </span>
+            </div>
+            <label class="sr-only" for="weight-limit">Luggage weight limit in kilograms</label>
+            <div class="limit-input-row">
+              <input
+                id="weight-limit"
+                name="weightLimit"
+                type="text"
+                inputmode="decimal"
+                autocomplete="off"
+                aria-describedby="weight-limit-error"
+              >
+              <span aria-hidden="true">kg</span>
+              <button class="button button-small" type="submit">Update</button>
+            </div>
+            <p id="weight-limit-error" class="field-error" data-error-for="weightLimit" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+
+      <div class="workspace-grid">
+        <section class="card packing-list-card" aria-labelledby="packing-list-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">THE GOOD-TO-GO LIST</p>
+              <h2 id="packing-list-title">Packing list <span id="item-count" class="count-badge">4</span></h2>
+            </div>
+            <p class="section-note">A little lighter, a lot more ready.</p>
+          </div>
+          <ul id="packing-list" class="packing-list" aria-live="polite"></ul>
+        </section>
+
+        <section class="card add-item-card" aria-labelledby="add-item-title">
+          <div class="section-heading compact-heading">
+            <div>
+              <p class="eyebrow">DON'T FORGET A THING</p>
+              <h2 id="add-item-title">Add an item</h2>
+            </div>
+            <span class="add-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false">
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+            </span>
+          </div>
+          <form id="add-item-form" class="item-form" novalidate>
+            <div class="form-field">
+              <label for="new-item-name">Item name</label>
+              <input
+                id="new-item-name"
+                name="name"
+                type="text"
+                maxlength="100"
+                autocomplete="off"
+                aria-describedby="new-item-name-error"
+              >
+              <p id="new-item-name-error" class="field-error" data-error-for="name" aria-live="polite"></p>
+            </div>
+            <div class="form-row">
+              <div class="form-field">
+                <label for="new-item-weight">Weight</label>
+                <div class="input-with-unit">
+                  <input
+                    id="new-item-weight"
+                    name="weight"
+                    type="text"
+                    inputmode="decimal"
+                    autocomplete="off"
+                    aria-describedby="new-item-weight-error"
+                  >
+                  <span aria-hidden="true">kg</span>
+                </div>
+                <p id="new-item-weight-error" class="field-error" data-error-for="weight" aria-live="polite"></p>
+              </div>
+              <div class="form-field">
+                <label for="new-item-quantity">Quantity</label>
+                <input
+                  id="new-item-quantity"
+                  name="quantity"
+                  type="text"
+                  inputmode="numeric"
+                  autocomplete="off"
+                  aria-describedby="new-item-quantity-error"
+                >
+                <p id="new-item-quantity-error" class="field-error" data-error-for="quantity" aria-live="polite"></p>
+              </div>
+            </div>
+            <label class="checkbox-label" for="new-item-packed">
+              <input id="new-item-packed" name="packed" type="checkbox">
+              <span class="custom-checkbox" aria-hidden="true"></span>
+              Already packed
+            </label>
+            <button class="button button-primary add-submit" type="submit">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+              Add to packing list
+            </button>
+          </form>
+        </section>
+      </div>
+      </div>
+
+      <footer class="page-footer">
+        <span>Pack light. Go far.</span>
+        <span>Every journey starts with a good plan.</span>
+      </footer>
+      </div>
+    </main>
+  </body>
+</html>
